@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Only For Vijju ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ================= GLOBAL ================= */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+body{
+  background:linear-gradient(135deg,#fbd3e9,#c6dbff);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ================= LOCK SCREEN ================= */
+#lockScreen{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.7);
+  backdrop-filter:blur(8px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:999;
+}
+.lock-box{
+  background:rgba(255,255,255,0.15);
+  border-radius:20px;
+  padding:30px;
+  width:90%;
+  max-width:320px;
+  text-align:center;
+  color:#fff;
+  box-shadow:0 0 40px rgba(255,255,255,0.2);
+}
+.lock-box h2{
+  margin-bottom:15px;
+}
+.lock-box input{
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:none;
+  outline:none;
+  margin-bottom:15px;
+  text-align:center;
+  font-size:16px;
+}
+.lock-box button{
+  padding:10px 25px;
+  border:none;
+  border-radius:20px;
+  background:#ff6fa5;
+  color:#fff;
+  font-size:16px;
+}
+.shake{
+  animation:shake 0.3s;
+}
+@keyframes shake{
+  0%{transform:translateX(0)}
+  25%{transform:translateX(-5px)}
+  50%{transform:translateX(5px)}
+  75%{transform:translateX(-5px)}
+  100%{transform:translateX(0)}
+}
+
+/* ================= NAV ================= */
+nav{
+  position:fixed;
+  bottom:0;
+  width:100%;
+  background:rgba(255,255,255,0.4);
+  backdrop-filter:blur(10px);
+  display:flex;
+  justify-content:space-around;
+  padding:10px 0;
+}
+nav button{
+  background:none;
+  border:none;
+  font-size:14px;
+}
+
+/* ================= SECTIONS ================= */
+section{
+  display:none;
+  padding:40px 20px 80px;
+  min-height:100vh;
+}
+section.active{
+  display:block;
+}
+
+/* ================= HOME ================= */
+#home{
+  text-align:center;
+}
+#home h1{
+  font-size:32px;
+  color:#fff;
+}
+#home p{
+  margin-top:10px;
+  color:#fff;
+}
+
+/* ================= HEART FLOAT ================= */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:20px;
+  animation:float 6s linear infinite;
+}
+@keyframes float{
+  0%{transform:translateY(0);opacity:1}
+  100%{transform:translateY(-110vh);opacity:0}
+}
+
+/* ================= GAME ================= */
+.board{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  max-width:300px;
+  margin:20px auto;
+}
+.cell{
+  background:rgba(255,255,255,0.6);
+  border-radius:15px;
+  height:90px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:40px;
+}
+
+/* ================= COUNTDOWN ================= */
+#countdown{
+  font-size:28px;
+  text-align:center;
+  color:#fff;
+  margin-top:20px;
+}
+
+/* ================= BUTTON ================= */
+.btn{
+  padding:12px 30px;
+  border-radius:25px;
+  background:#ff6fa5;
+  color:white;
+  border:none;
+  margin-top:20px;
+  font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOCK -->
+<div id="lockScreen">
+  <div class="lock-box" id="lockBox">
+    <h2>Only for Vijju ❤️</h2>
+    <input type="password" id="password" placeholder="DD-MM-YYYY">
+    <button onclick="unlock()">Unlock</button>
+  </div>
+</div>
+
+<!-- HOME -->
+<section id="home" class="active">
+  <h1>Happy Birthday Vijju ❤️</h1>
+  <p>This is not a website… this is my heart.</p>
+</section>
+
+<!-- SURPRISE -->
+<section id="surprise">
+  <h1>🎁 Surprise</h1>
+  <p>Tap heart… magic starts ❤️</p>
+</section>
+
+<!-- GAME -->
+<section id="game">
+  <h1>XOX Game</h1>
+  <p>Vijju ❤️ vs Me 🤍</p>
+  <div class="board" id="board"></div>
+</section>
+
+<!-- PROPOSAL -->
+<section id="proposal">
+  <h1>💍</h1>
+  <p>Will you be mine… forever?</p>
+  <button class="btn">❤️ YES ❤️</button>
+</section>
+
+<!-- COUNTDOWN -->
+<section id="time">
+  <h1>⏳ Countdown</h1>
+  <div id="countdown"></div>
+</section>
+
+<!-- NAV -->
+<nav>
+  <button onclick="openTab('home')">Home</button>
+  <button onclick="askPass('surprise')">Surprise</button>
+  <button onclick="askPass('game')">Game</button>
+  <button onclick="askPass('proposal')">Proposal</button>
+  <button onclick="askPass('time')">Time</button>
+</nav>
+
+<script>
+const PASSWORD="17-08-2026";
+
+/* Unlock */
+function unlock(){
+  let p=document.getElementById("password").value;
+  let box=document.getElementById("lockBox");
+  if(p===PASSWORD){
+    document.getElementById("lockScreen").style.display="none";
+    setInterval(createHeart,400);
+  }else{
+    box.classList.add("shake");
+    setTimeout(()=>box.classList.remove("shake"),300);
+  }
+}
+
+/* Tab password */
+function askPass(id){
+  let p=prompt("Secret Password 💗");
+  if(p===PASSWORD){
+    openTab(id);
+  }
+}
+function openTab(id){
+  document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+/* Hearts */
+function createHeart(){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML=Math.random()>0.5?"❤️":"🤍";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+}
+
+/* GAME */
+let board=document.getElementById("board");
+let turn=true;
+for(let i=0;i<9;i++){
+  let c=document.createElement("div");
+  c.className="cell";
+  c.onclick=()=>{
+    if(c.innerHTML===""){
+      c.innerHTML=turn?"❤️":"🤍";
+      turn=!turn;
+      setTimeout(()=>computerMove(),400);
+    }
+  }
+  board.appendChild(c);
+}
+function computerMove(){
+  let cells=[...document.querySelectorAll(".cell")].filter(c=>c.innerHTML==="");
+  if(cells.length>0){
+    cells[Math.floor(Math.random()*cells.length)].innerHTML="🤍";
+  }
+}
+
+/* COUNTDOWN */
+let target=new Date("Feb 22, 2026 00:00:00").getTime();
+setInterval(()=>{
+  let now=new Date().getTime();
+  let d=target-now;
+  if(d>0){
+    let days=Math.floor(d/(1000*60*60*24));
+    let h=Math.floor((d%(1000*60*60*24))/(1000*60*60));
+    let m=Math.floor((d%(1000*60*60))/(1000*60));
+    let s=Math.floor((d%(1000*60))/1000);
+    document.getElementById("countdown").innerHTML=
+      `${days}d ${h}h ${m}m ${s}s`;
+  }
+},1000);
+</script>
+
+</body>
+</html>
